@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdjbis6m1xptu" path="res://scripts/player/player.gd" id="1_x6ivy"]
 [ext_resource type="MeshLibrary" uid="uid://ml68f2q86f5y" path="res://assets/meshLibraries/placeholder/BlocksMeshLib.tres" id="2_4tcl0"]
+[ext_resource type="Script" uid="uid://ccngx15pdtyd7" path="res://scripts/components/health_component.gd" id="3_dd0lh"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_8w0r3"]
 height = 2.5986328
@@ -10,9 +11,13 @@ height = 2.5986328
 
 [node name="Game" type="Node3D" unique_id=1099859059]
 
-[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=872411616]
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=872411616 node_paths=PackedStringArray("health")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.312344, 0)
 script = ExtResource("1_x6ivy")
+health = NodePath("HealthComponent")
+
+[node name="HealthComponent" type="Node" parent="CharacterBody3D" unique_id=775638658]
+script = ExtResource("3_dd0lh")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CharacterBody3D" unique_id=844330841]
 mesh = SubResource("CapsuleMesh_8w0r3")
